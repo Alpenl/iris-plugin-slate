@@ -1,5 +1,5 @@
-# 阈值对应 Iris main acc2737（v0.0.13 之后）的
-# crates/iris/src/theme/contrast.rs；宿主改护栏时需要同步。
+# 阈值沿用 Iris main acc2737（v0.0.13 之后）crates/iris/src/theme/contrast.rs 的插件主题护栏。
+# Alpenl/iris#150 起宿主只把 window_bg 强制为不透明，这里保留原阈值，作为 Slate 自己的可读性下限。
 
 import copy
 import hashlib
@@ -133,7 +133,8 @@ class PackageTests(unittest.TestCase):
                             "--versioned-copy", "--output", directory],
                            check=True, capture_output=True, text=True)
             output = Path(directory)
-            names = sorted(["community.slate.irisplugin", "community.slate-v0.1.0.irisplugin"])
+            version = self.manifest["version"]
+            names = sorted(["community.slate.irisplugin", f"community.slate-v{version}.irisplugin"])
             data = [(output / name).read_bytes() for name in names]
             self.assertEqual(data[0], data[1])
             digest = hashlib.sha256(data[0]).hexdigest()

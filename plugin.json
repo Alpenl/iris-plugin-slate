@@ -1,11 +1,11 @@
 {
   "id": "community.slate",
   "name": "Slate 极简",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "protocol": 2,
   "abi": 2,
   "author": "Iris Community",
-  "description": "冷灰配色、直角控件的极简深色主题，建议搭配悬浮沉浸（Floating）布局。灵感来自 Zed 编辑器，非官方项目。",
+  "description": "冷灰配色、直角控件的极简深色主题，默认采用宿主的「极简」界面样式：隐藏标题栏，底栏只在画面底部唤出。灵感来自 Zed 编辑器，非官方项目。",
   "entry": null,
   "permissions": ["ui_theme"],
   "theme": {
@@ -35,11 +35,11 @@
     "timeline_ab": "#DEC184",
     "timeline_marker": "#74ADE8",
     "titlebar_height": 34,
-    "dock_height": 40,
+    "dock_height": 34,
     "row_height": 24,
     "corner_radius": 0,
     "density": "standard",
-    "preferred_chrome_style": "floating",
+    "preferred_chrome_style": "minimal",
     "ui_font": ".SystemUIFont",
     "mono_font": "IBM Plex Mono"
   }
