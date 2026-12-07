@@ -96,6 +96,9 @@ class PackageTests(unittest.TestCase):
         cases = [
             ("theme", "unknown", "#123456"), ("theme", "panel", "#xyzxyz"),
             ("theme", "panel", "#123456\n"), ("theme", "icons", {}),
+            ("theme", "preferred_chrome_style", "minmal"), ("theme", "mode", "Dark"),
+            ("theme", "density", "dense"), ("theme", "preferred_chrome_style", None),
+            ("theme", "mode", ["dark"]),
             (None, "entry", "plugin.wasm"), (None, "permissions", []),
             (None, "id", "iris.slate"), (None, "protocol", 1), (None, "abi", 1),
             (None, "theme", {}), (None, "theme", []), (None, "version", "1.0"),

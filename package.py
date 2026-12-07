@@ -19,6 +19,13 @@ THEME_FIELDS = COLOR_FIELDS | set("""
 name mode titlebar_height dock_height row_height corner_radius density
 preferred_chrome_style ui_font mono_font
 """.split())
+# Iris v0.0.14+ (Alpenl/iris#150) reads an unknown enum string as "not set" without failing
+# the theme load, so a misspelt value would silently drop the minimal layout. Reject it here.
+THEME_ENUMS = {
+    "mode": {"dark", "light"},
+    "density": {"compact", "standard", "comfortable"},
+    "preferred_chrome_style": {"standard", "floating", "dual_row", "minimal"},
+}
 
 
 def validate_manifest(manifest):
@@ -57,6 +64,9 @@ def validate_manifest(manifest):
         value = theme[field]
         if not isinstance(value, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?", value):
             raise ValueError(f"theme '{field}' must be #RRGGBB or #RRGGBBAA")
+    for field in theme.keys() & THEME_ENUMS.keys():
+        if not isinstance(theme[field], str) or theme[field] not in THEME_ENUMS[field]:
+            raise ValueError(f"theme '{field}' must be one of {sorted(THEME_ENUMS[field])}")
 
 
 def canonical_manifest_bytes(manifest):
