@@ -133,7 +133,7 @@ class PackageTests(unittest.TestCase):
                             "--versioned-copy", "--output", directory],
                            check=True, capture_output=True, text=True)
             output = Path(directory)
-            names = sorted(["community.slate.irisplugin", "community.slate-v0.1.0.irisplugin"])
+            names = sorted(["community.slate.irisplugin", "community.slate-v0.1.1.irisplugin"])
             data = [(output / name).read_bytes() for name in names]
             self.assertEqual(data[0], data[1])
             digest = hashlib.sha256(data[0]).hexdigest()

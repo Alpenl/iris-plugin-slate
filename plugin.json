@@ -1,9 +1,10 @@
 {
   "id": "community.slate",
   "name": "Slate 极简",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "protocol": 2,
   "abi": 2,
+  "api_version": "0.0.1",
   "author": "Iris Community",
   "description": "冷灰配色、直角控件的极简深色主题，建议搭配悬浮沉浸（Floating）布局。灵感来自 Zed 编辑器，非官方项目。",
   "entry": null,
