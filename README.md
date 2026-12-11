@@ -1,3 +1,5 @@
+简体中文 · [English](README.en.md)
+
 # Slate 极简（community.slate）
 
 冷灰配色、直角控件的极简深色主题。灵感来自 Zed 编辑器；非官方项目，与 Zed Industries 无关，不包含 Zed 的任何代码、图标或字体资源。
@@ -32,7 +34,7 @@ Iris → 设置 → 插件 → 手动安装 →「本地安装包…」选择 `.
 - Protocol 2 / ABI 2。
 - 清单字段需要 Iris v0.0.12+（按源码推断）。
 - macOS：2026-12-06 在 Iris main `acc2737`（v0.0.13 之后）的调试构建上实机验证：安装、选用、悬浮布局的自动隐藏与唤醒、Tab 侧栏、窄窗、1.35 倍界面缩放、全屏往返、重启后保持、「恢复默认外观」。
-- Windows：未验证。
+- Windows：2026-12-11 在 Iris `v0.0.29`（`5a7951d`，Windows x64 / 175% DPI）上经 `scripts/plugin-ui-harness.py` 实机验证：`slate-minimal` 主题激活、165/165 组合矩阵扫描（0 对比度/重叠错误）、新两页侧栏下 `row_height: 24` 对齐及「恢复默认外观」。
 
 ## 本地打包
 
